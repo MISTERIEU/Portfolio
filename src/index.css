@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brutalist palette: bone, ink, blood red, ochre */
+    --background: 42 33% 94%;
+    --foreground: 0 0% 7%;
+
+    --card: 42 33% 94%;
+    --card-foreground: 0 0% 7%;
+
+    --popover: 42 33% 94%;
+    --popover-foreground: 0 0% 7%;
+
+    --primary: 0 0% 7%;
+    --primary-foreground: 42 33% 94%;
+
+    --secondary: 14 88% 52%;
+    --secondary-foreground: 42 33% 94%;
+
+    --muted: 42 20% 86%;
+    --muted-foreground: 0 0% 30%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 7%;
+
+    --destructive: 0 75% 42%;
+    --destructive-foreground: 42 33% 94%;
+
+    --border: 0 0% 7%;
+    --input: 0 0% 7%;
+    --ring: 14 88% 52%;
+
+    --ink: 0 0% 7%;
+    --bone: 42 33% 94%;
+    --blood: 0 75% 42%;
+    --ochre: 38 92% 50%;
+    --rust: 14 88% 52%;
+
+    --radius: 0;
+
+    --shadow-brutal: 8px 8px 0 hsl(var(--ink));
+    --shadow-brutal-lg: 14px 14px 0 hsl(var(--ink));
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+    font-feature-settings: "ss01";
+  }
+
+  ::selection {
+    background: hsl(var(--ink));
+    color: hsl(var(--bone));
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Archivo Black', sans-serif;
+    letter-spacing: -0.03em;
+    line-height: 0.85;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .shadow-brutal {
+    box-shadow: var(--shadow-brutal);
+  }
+  .shadow-brutal-lg {
+    box-shadow: var(--shadow-brutal-lg);
+  }
+  .border-brutal {
+    border: 3px solid hsl(var(--ink));
+  }
+  .grid-noise {
+    background-image:
+      linear-gradient(hsl(var(--ink) / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--ink) / 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .marquee {
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
